@@ -3,8 +3,16 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 from typing import Optional
 from classifier import classify_expense, LABELS
+from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="Gastos Classifier API")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # or ["http://localhost:19006"] for Expo
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 class PredictRequest(BaseModel):
     text: str
