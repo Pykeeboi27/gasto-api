@@ -1,4 +1,3 @@
-Here is a **GitHub-ready `README.md`** written in proper Markdown. You can copy-paste this directly into your repository.
 
 ---
 
